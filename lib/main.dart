@@ -1,44 +1,37 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import 'screens/portfolio_screen.dart';
-import 'theme/app_theme.dart';
+import 'screens/folioblox_portfolio_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const PortfolioApp());
 }
 
-class PortfolioApp extends StatefulWidget {
-  const PortfolioApp({super.key});
+class _PortfolioScrollBehavior extends MaterialScrollBehavior {
+  const _PortfolioScrollBehavior();
 
   @override
-  State<PortfolioApp> createState() => _PortfolioAppState();
+  Set<PointerDeviceKind> get dragDevices => {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.stylus,
+  };
 }
 
-class _PortfolioAppState extends State<PortfolioApp> {
-  ThemeMode _themeMode = ThemeMode.dark;
-
-  void _toggleTheme() {
-    setState(() {
-      _themeMode = _themeMode == ThemeMode.dark
-          ? ThemeMode.light
-          : ThemeMode.dark;
-    });
-  }
+class PortfolioApp extends StatelessWidget {
+  const PortfolioApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Telecommunication & Network Engineering Portfolio',
+      title: 'TNE Portfolio',
       debugShowCheckedModeBanner: false,
-      themeMode: _themeMode,
-      theme: buildAppTheme(Brightness.light),
-      darkTheme: buildAppTheme(Brightness.dark),
-      themeAnimationDuration: const Duration(milliseconds: 360),
-      themeAnimationCurve: Curves.easeInOutCubic,
-      home: PortfolioScreen(
-        isDark: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
-      ),
+      scrollBehavior: const _PortfolioScrollBehavior(),
+      theme: ThemeData.dark(useMaterial3: true)
+          .copyWith(scaffoldBackgroundColor: Colors.black),
+      home: const FoliobloxPortfolioScreen(),
     );
   }
 }
